@@ -1,0 +1,20 @@
+[package]
+name = "aetherclip"
+version = "0.1.0"
+edition = "2021"
+description = "Sub-300KB Rust instant replay buffer, trimmer, and 1-click Discord (<10 MB) clip compressor."
+license = "MIT"
+repository = "https://github.com/Fameboyq/AetherClip"
+
+[[bin]]
+name = "AetherClip"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
